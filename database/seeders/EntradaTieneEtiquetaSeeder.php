@@ -14,10 +14,11 @@ class EntradaTieneEtiquetaSeeder extends Seeder
      */
     public function run(): void {
        DB::table('entradas_tienen_etiquetas')->insert([
-            [ 'entrada_fk' => 1, 
-            'etiqueta_fk' => 1, 
-            'created_at' => now(), 
-            'updated_at' => now(), 
+            [   
+                'entrada_fk' => 1, 
+                'etiqueta_fk' => 1, 
+                'created_at' => now(), 
+                'updated_at' => now(), 
             ],
             [ 
                 'entrada_fk' => 1, 
@@ -39,9 +40,9 @@ class EntradaTieneEtiquetaSeeder extends Seeder
             ],
             [ 
                 'entrada_fk' => 3, 
-            'etiqueta_fk' => 3, 
-            'created_at' => now(), 
-            'updated_at' => now(), 
+                'etiqueta_fk' => 3, 
+                'created_at' => now(), 
+                'updated_at' => now(), 
             ],
             [ 
                 'entrada_fk' => 3, 

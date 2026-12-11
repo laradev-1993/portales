@@ -14,17 +14,18 @@ class RolSeeder extends Seeder
     public function run(): void
     {
         DB::table('roles')->insert([
-        [ 'rol_id' => 1, 
-        'nombre' => 'Administrador', 
-        'created_at' => now(), 
-        'updated_at' => now(), 
-        ],
-        [ 
-        'rol_id' => 2, 
-        'nombre' => 'Usuario',       
-        'created_at' => now(), 
-        'updated_at' => now(), 
-        ],
-    ]);
+            [ 
+                'rol_id' => 1, 
+                'nombre' => 'Administrador', 
+                'created_at' => now(), 
+                'updated_at' => now(), 
+            ],
+            [ 
+                'rol_id' => 2, 
+                'nombre' => 'Usuario',       
+                'created_at' => now(), 
+                'updated_at' => now(), 
+            ],
+        ]);
     }
 }

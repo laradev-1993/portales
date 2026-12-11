@@ -20,19 +20,7 @@ class Producto extends Model
         'precio',
     ];
 
-/**
- * un Producto puede ser encargado por muchos usuarios
- */
-public function usuarios(){
-    return $this->belongsToMany( 
-        User::class,
-        'users_encargan_productos',
-        'producto_fk',
-        'user_fk',
-        'id',
-        'id',
-    )->withTimestamps();
-}
+
 
 //     //Accessors y mutators
 

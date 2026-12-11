@@ -39,16 +39,5 @@ class User extends Authenticatable
         return $this->belongsTo(Rol::class, 'rol_fk', 'rol_id');
     }
 
-    /**
- * Un usuario puede encargar muchos productos (relación de muchos a muchos).
- */
-public function productosEncargados(){
-    return $this->belongsToMany( Producto::class, 
-        'users_encargan_productos',
-        'user_fk',
-        'producto_fk',
-        'id',
-        'id',
-    )->withTimestamps();
-}
+   
 }

@@ -28,12 +28,13 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RolSeeder::class,
             UserSeeder::class,
-             CategoriaSeeder::class,
-             EtiquetaSeeder::class,
+            CategoriaSeeder::class,
+            EtiquetaSeeder::class,
             EntradaSeeder::class,
-             EntradaTieneEtiquetaSeeder::class,
+            EntradaTieneEtiquetaSeeder::class,
             ProductoSeeder::class,
-            UsuarioEncargaProductoSeeder::class,
+            PedidoSeeder::class,
+            DetallePedidoSeeder::class,
            
         ]);
     }

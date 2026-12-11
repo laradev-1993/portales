@@ -44,7 +44,7 @@ class AuthController extends Controller
                 return to_route('auth.login.form')
                     ->withInput()                  //metodo que flashea los datos del formulario
                     ->with('feedback.message', 'Los datos ingresados son incorrectos')
-                     ->with('feedback.status', 'danger');      
+                    ->with('feedback.status', 'danger');      
             }
 
              //Usuario autenticado
