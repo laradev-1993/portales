@@ -19,4 +19,11 @@ class Pedido extends Model
     public function user(){
         return $this->belongsTo(User::class, 'user_fk', 'id');
     }
+
+    /**
+     * Un pedido tiene muchos detalles / ítems (uno por cada producto del pedido).
+     */
+    public function detalles(){
+        return $this->hasMany(DetallePedido::class, 'pedido_fk', 'id');
+    }
 }

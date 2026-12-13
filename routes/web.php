@@ -11,6 +11,10 @@ Route::get('/', [\App\Http\Controllers\InicioController::class, 'index'])
 Route::get('/productos', [\App\Http\Controllers\ProductoController::class, 'index'])
 ->name('productos');
 
+Route::get('/productos/{producto}', [\App\Http\Controllers\ProductoController::class, 'show'])
+    ->whereNumber('producto')
+    ->name('productos.show');
+
 //Autenticación usuario
 Route::get('/ingresar', [\App\Http\Controllers\AuthController::class, 'loginForm'])
 ->name('auth.login.form');

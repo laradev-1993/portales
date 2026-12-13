@@ -20,5 +20,18 @@ class ProductoController extends Controller
             'productos' => $productos,
         ]);
     }
+
+    /**
+     * Muestra la página de un producto.
+     *
+     * @param Producto $producto Producto obtenido por Route Model Binding.
+     * 
+     */
+    public function show(Producto $producto)
+    {
+        return view('productos.show', [
+            'producto' => $producto,
+        ]);
+    }
    
 }
