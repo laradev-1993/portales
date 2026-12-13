@@ -15,7 +15,7 @@
                                     <th scope="col">Nombre</th>
                                     <th scope="col">Email</th>
                                     <th scope="col">Rol</th>
-                                    <th scope="col">Acciones</th>
+                                    <th scope="col" class="columna-acciones">Acciones</th>
                                 </tr>
                         </thead>
 
@@ -25,8 +25,8 @@
                                         <td>{{ $usuario->name }}</td>
                                         <td>{{ $usuario->email }}</td>
                                         <td>{{ $usuario->rol->nombre }}</td>
-                                        <td>
-                                            <a href="{{ route('admin.usuarios.show', ['usuario' => $usuario->id]) }}" class="btn btn-sm btn-primary">
+                                        <td class="text-center columna-acciones">
+                                            <a href="{{ route('admin.usuarios.show', ['usuario' => $usuario->id]) }}" class="btn btn-sm btn-primary boton-ver-detalle">
                                                 Ver detalle
                                             </a>
                                         </td>

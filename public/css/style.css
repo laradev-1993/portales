@@ -530,6 +530,12 @@ background: radial-gradient(circle,rgba(242, 233, 216, 1) 0%, rgba(167, 131, 86,
     margin-bottom: 1rem;
 }
 
+.producto-imagen-detalle {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
 /* <<<------ SECCIÓN CONTACTO -----<<<<< */
 
 .contacto-subtitulo {
@@ -578,4 +584,14 @@ background: radial-gradient(circle,rgba(242, 233, 216, 1) 0%, rgba(167, 131, 86,
 
 .usuario-detalle-encargados{
      border: 1px solid var(--bronce);
+}
+
+/* Botón Ver detalle */
+.entradas-admin .boton-ver-detalle {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+}
+
+.entradas-admin .columna-acciones {
+    width: 150px;
 }

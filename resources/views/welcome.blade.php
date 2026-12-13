@@ -30,27 +30,23 @@
         </div>
     </section>
 
-    {{-- Productos destacados (hardcodeados) --}}
+    {{-- Productos destacados --}}
     <section class="home-productos py-5">
         <div class="container">
             <h2 class="text-center mb-4">Nuestros productos</h2>
 
-            <div class="row justify-content-center g-4">
-                <div class="col-md-5 col-lg-4">
-                    <div class="home-card p-3 rounded-4 text-center h-100">
-                        <img src="{{ asset('img/torta-1.jpg') }}" alt="Torta de chocolate" class="home-card-imagen img-fluid rounded-3 mb-3">
-                        <h3 class="fs-5 mb-3">Torta de chocolate</h3>
-                        <a href="{{ route('productos') }}" class="boton-canela btn btn-primary">Ver detalles</a>
+           <div class="row justify-content-center g-4">
+                @foreach ($destacados as $producto)
+                    <div class="col-md-5 col-lg-4">
+                        <div class="home-card p-3 rounded-4 text-center h-100">
+                            <img src="{{ asset('img/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="home-card-imagen img-fluid rounded-3 mb-3">
+                            
+                            <h3 class="fs-5 mb-3">{{ $producto->nombre }}</h3>
+                            
+                            <a href="{{ route('productos.show', ['producto' => $producto->id]) }}" class="boton-canela btn btn-primary">Ver detalles</a>
+                        </div>
                     </div>
-                </div>
-
-                <div class="col-md-5 col-lg-4">
-                    <div class="home-card p-3 rounded-4 text-center h-100">
-                        <img src="{{ asset('img/torta-2.jpg') }}" alt="Torta de frutilla" class="home-card-imagen img-fluid rounded-3 mb-3">
-                        <h3 class="fs-5 mb-3">Tiramisú Italiano</h3>
-                        <a href="{{ route('productos') }}" class="boton-canela btn btn-primary">Ver detalles</a>
-                    </div>
-                </div>
+                @endforeach
             </div>
 
             <div class="text-center mt-4">
