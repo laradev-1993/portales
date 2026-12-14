@@ -103,6 +103,12 @@ Route::get('/admin/usuarios/{usuario}', [\App\Http\Controllers\UsuarioController
     ->middleware('auth')
     ->middleware(\App\Http\Middleware\RequerirAdministrador::class);    
 
+//Dashboard del admin
+Route::get('/admin/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])
+    ->name('admin.dashboard')
+    ->middleware('auth')
+    ->middleware(\App\Http\Middleware\RequerirAdministrador::class);    
+
 //Carrito
 Route::post('/carrito/agregar/{producto}', [\App\Http\Controllers\CarritoController::class, 'add'])
     ->whereNumber('producto')
