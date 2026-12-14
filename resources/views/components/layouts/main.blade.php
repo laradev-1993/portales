@@ -39,11 +39,15 @@
                     </li>
                     @auth
                         @if (auth()->user()->rol_fk == 1)
-                            <li class="nav-item">
-                                <a class="nav-link" href="<?= route('entradas.index');?>">Administrar Blog</a>
-                            </li>
-                             <li class="nav-item">
-                                <a class="nav-link" href="<?= route('admin.usuarios.index');?>">Administrar Usuarios</a>
+                           <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Administración
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('entradas.index') }}">Administrar Blog</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('admin.usuarios.index') }}">Administrar Usuarios</a></li>
+                                </ul>
                             </li>
                             
                         @endif
@@ -104,5 +108,6 @@
    </footer>
 
    </div>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
