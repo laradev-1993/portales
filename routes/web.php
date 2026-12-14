@@ -2,14 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 
+
 // -- ACÁ SE DEFINEN LAS RUTAS 
 // --- Array con FQN: \App\Http\Controllers\InicioController y el nombre del Método, (ej. index)
 
 Route::get('/', [\App\Http\Controllers\InicioController::class, 'index'])
- ->name('home');
+    ->name('home');
 
 Route::get('/productos', [\App\Http\Controllers\ProductoController::class, 'index'])
-->name('productos');
+    ->name('productos');
 
 Route::get('/productos/{producto}', [\App\Http\Controllers\ProductoController::class, 'show'])
     ->whereNumber('producto')
@@ -17,64 +18,64 @@ Route::get('/productos/{producto}', [\App\Http\Controllers\ProductoController::c
 
 //Autenticación usuario
 Route::get('/ingresar', [\App\Http\Controllers\AuthController::class, 'loginForm'])
-->name('auth.login.form');
+    ->name('auth.login.form');
 
 Route::post('/ingresar', [\App\Http\Controllers\AuthController::class, 'loginProcess'])
-->name('auth.login.process');
+    ->name('auth.login.process');
 
 Route::post('/cerrar-sesion', [\App\Http\Controllers\AuthController::class, 'logout'])
-->name('auth.logout');
+    ->name('auth.logout');
 
 //Registrarse
 Route::get('/registro', [\App\Http\Controllers\AuthController::class, 'registerForm'])
-->name('auth.register.form');
+    ->name('auth.register.form');
 
 Route::post('/registro', [\App\Http\Controllers\AuthController::class, 'registerProcess'])
-->name('auth.register.process');
+    ->name('auth.register.process');
 
 //blog
 Route::get('/blog', [\App\Http\Controllers\BlogController::class, 'index'])
-->name('blog');
+    ->name('blog');
 
 
 Route::get('/admin/entradas', [\App\Http\Controllers\EntradaController::class, 'index'])
 ->name('entradas.index')
-   ->middleware('auth')
+    ->middleware('auth')
     ->middleware(\App\Http\Middleware\RequerirAdministrador::class);
 
 
 Route::get('/contacto', [\App\Http\Controllers\ContactoController::class, 'index'])
-->name('contacto');
+    ->name('contacto');
 
 Route::post('/contacto', [\App\Http\Controllers\ContactoController::class, 'store'])
-->name('contacto.store');
+    ->name('contacto.store');
 
 
 Route::get('/blog/{id}', [\App\Http\Controllers\BlogController::class, 'show'])
--> whereNumber('id')
-->name('blog.show');
+    -> whereNumber('id')
+    ->name('blog.show');
 
 //Crear una entrada
 Route::get('/admin/entradas/crear', [\App\Http\Controllers\EntradaController::class, 'create'])
     ->name('admin.entradas.create')
-     ->middleware('auth')
+    ->middleware('auth')
     ->middleware(\App\Http\Middleware\RequerirAdministrador::class);
 Route::post('/admin/entradas/crear', [\App\Http\Controllers\EntradaController::class, 'store'])
     ->name('admin.entradas.store')
-     ->middleware('auth')
+    ->middleware('auth')
     ->middleware(\App\Http\Middleware\RequerirAdministrador::class);
 
 //Editar
 Route::get('/admin/entradas/{id}/editar', [\App\Http\Controllers\EntradaController::class, 'edit'])
     ->whereNumber('id')
     ->name('admin.entradas.editar')
-     ->middleware('auth')
+    ->middleware('auth')
     ->middleware(\App\Http\Middleware\RequerirAdministrador::class);
 
 Route::post('/admin/entradas/{id}/editar', [\App\Http\Controllers\EntradaController::class, 'update'])
     ->whereNumber('id')
     ->name('admin.entradas.modificar')
-     ->middleware('auth')
+    ->middleware('auth')
     ->middleware(\App\Http\Middleware\RequerirAdministrador::class);
 
 //eliminar
@@ -102,5 +103,27 @@ Route::get('/admin/usuarios/{usuario}', [\App\Http\Controllers\UsuarioController
     ->middleware('auth')
     ->middleware(\App\Http\Middleware\RequerirAdministrador::class);    
 
-// Route::post('/productos/{id}/encargar', [\App\Http\Controllers\ProductoEncargarController::class, 'register'])
-//     ->name('producto.encargar.register');
+//Carrito
+Route::post('/carrito/agregar/{producto}', [\App\Http\Controllers\CarritoController::class, 'add'])
+    ->whereNumber('producto')
+    ->name('carrito.add')
+    ->middleware('auth');
+
+Route::get('/carrito', [\App\Http\Controllers\CarritoController::class, 'index'])
+    ->name('carrito.index')
+    ->middleware('auth');    
+
+Route::post('/carrito/quitar/{producto}', [\App\Http\Controllers\CarritoController::class, 'remove'])
+    ->whereNumber('producto')
+    ->name('carrito.remove')
+    ->middleware('auth');    
+
+//Pedidos
+Route::post('/pedidos', [\App\Http\Controllers\PedidoController::class, 'store'])
+    ->name('pedidos.store')
+    ->middleware('auth');    
+
+//Detalle pedidos
+Route::get('/mis-pedidos', [\App\Http\Controllers\PedidoController::class, 'index'])
+    ->name('pedidos.index')
+    ->middleware('auth');    

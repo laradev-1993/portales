@@ -23,7 +23,10 @@
                             <p class="producto-precio text-center mt-auto">${{ number_format($producto->precio, 0, ',', '.') }}</p>
 
 
-                            <a href="{{ route('contacto') }}" class="boton-canela btn btn-primary">Encargar</a>
+                            <div class="d-grid gap-2">
+                                <a href="{{ route('productos.show', ['producto' => $producto->id]) }}" class="boton-canela-contorno btn btn-secondary">Ver detalle</a>
+                               
+                            </div>
                         </article>
                     </div>
                 @endforeach

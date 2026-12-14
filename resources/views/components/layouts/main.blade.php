@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="<?= url('css/bootstrap.min.css');?>">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="<?= url('css/style.css');?>">
 </head>
 <body>
@@ -52,7 +53,20 @@
                 
                 <ul class="navbar-nav ms-auto align-items-lg-center">
                 @auth
-                     <li class="nav-item">
+                   
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('pedidos.index') }}">Mis pedidos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('carrito.index') }}">
+                            <i class="bi bi-cart4 fs-4 me-3" aria-hidden="true"></i>
+                            <span class="visually-hidden">Carrito</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
                         <form action="{{ route('auth.logout') }}" method="POST" class="mt-2">
                              @csrf
                              <span class="nav-usuario me-2">{{ auth()->user()->email }}</span>

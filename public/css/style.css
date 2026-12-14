@@ -536,6 +536,20 @@ background: radial-gradient(circle,rgba(242, 233, 216, 1) 0%, rgba(167, 131, 86,
     max-height: 420px;
     object-fit: cover;
 }
+
+.producto-cantidad {
+    max-width: 120px;
+}
+
+.enlace-volver {
+    color: var(--marron-oscuro);
+    text-decoration: underline;
+}
+
+.enlace-volver:hover {
+    color: var(--marron);
+}
+
 /* <<<------ SECCIÓN CONTACTO -----<<<<< */
 
 .contacto-subtitulo {
@@ -594,4 +608,14 @@ background: radial-gradient(circle,rgba(242, 233, 216, 1) 0%, rgba(167, 131, 86,
 
 .entradas-admin .columna-acciones {
     width: 150px;
+}
+
+/* ----   */
+.enlace-canela {
+    color: var(--marron-oscuro);
+    text-decoration: underline;
+}
+
+.enlace-canela:hover {
+    color: var(--marron);
 }
