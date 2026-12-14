@@ -17,6 +17,8 @@
                     <dt class="col-sm-4">Miembro desde</dt>
                     <dd class="col-sm-8">{{ $usuario->created_at->format('d/m/Y') }}</dd>
                 </dl>
+                
+                <a href="{{ route('perfil.edit') }}" class="boton-canela btn btn-primary mt-4">Editar perfil</a>
             </article>
 
         </div>

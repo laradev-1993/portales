@@ -138,3 +138,12 @@ Route::get('/mis-pedidos', [\App\Http\Controllers\PedidoController::class, 'inde
 Route::get('/perfil', [\App\Http\Controllers\PerfilController::class, 'show'])
     ->name('perfil.show')
     ->middleware('auth');    
+
+//editar perfil 
+Route::get('/perfil/editar', [\App\Http\Controllers\PerfilController::class, 'edit'])
+    ->name('perfil.edit')
+    ->middleware('auth');
+
+Route::post('/perfil/editar', [\App\Http\Controllers\PerfilController::class, 'update'])
+    ->name('perfil.update')
+    ->middleware('auth');
