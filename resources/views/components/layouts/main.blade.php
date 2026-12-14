@@ -56,38 +56,61 @@
                 </ul>
                 
                 <ul class="navbar-nav ms-auto align-items-lg-center">
-                @auth
-                   
+                            @auth
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('carrito.index') }}">
+                                        <i class="bi bi-cart4 fs-4 me-3" aria-hidden="true"></i>
+                                        <span class="visually-hidden">Carrito</span>
+                                    </a>
+                                </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('pedidos.index') }}">Mis pedidos</a>
-                    </li>
+                                <li class="nav-item dropdown me-3">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="bi bi-person-circle me-2" aria-hidden="true"></i>
+                                        {{ auth()->user()->name }}
+                                    </a>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('carrito.index') }}">
-                            <i class="bi bi-cart4 fs-4 me-3" aria-hidden="true"></i>
-                            <span class="visually-hidden">Carrito</span>
-                        </a>
-                    </li>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('pedidos.index') }}">
+                                            Mis pedidos
+                                        </a>
+                                    </li>
 
-                    <li class="nav-item">
-                        <form action="{{ route('auth.logout') }}" method="POST" class="mt-2">
-                             @csrf
-                             <span class="nav-usuario me-2">{{ auth()->user()->email }}</span>
-                            <button type="submit" class="boton-salir btn btn-primary">Cerrar Sesión</button>
-                        </form>
-                    </li>
-                @else    
-                    <li class="nav-item">
-                    <a class="nav-link" href="<?= route('auth.login.form');?>">Acceder</a>
-                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('perfil.show') }}">
+                                            Perfil
+                                        </a>
+                                    </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= route('auth.register.form');?>">Registrarme</a>
-                    </li>
-                @endauth
-                   
-                </ul>
+                                    <li><hr class="dropdown-divider"></li>
+
+                                    <li>
+                                        <form action="{{ route('auth.logout') }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="dropdown-item">
+                                                Cerrar sesión
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+
+                        @else
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('auth.login.form') }}">
+                                    Acceder
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('auth.register.form') }}">
+                                    Registrarme
+                                </a>
+                            </li>
+                        @endauth
+                    </ul>
                 </div>
             </div>
         </nav>

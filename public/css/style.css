@@ -619,3 +619,9 @@ background: radial-gradient(circle,rgba(242, 233, 216, 1) 0%, rgba(167, 131, 86,
 .enlace-canela:hover {
     color: var(--marron);
 }
+
+
+/* ----  Prrfil del usuario ---*/
+.perfil-caja {
+    max-width: 600px;
+}

@@ -133,3 +133,8 @@ Route::post('/pedidos', [\App\Http\Controllers\PedidoController::class, 'store']
 Route::get('/mis-pedidos', [\App\Http\Controllers\PedidoController::class, 'index'])
     ->name('pedidos.index')
     ->middleware('auth');    
+
+//perfil de usuario
+Route::get('/perfil', [\App\Http\Controllers\PerfilController::class, 'show'])
+    ->name('perfil.show')
+    ->middleware('auth');    
