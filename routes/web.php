@@ -147,3 +147,9 @@ Route::get('/perfil/editar', [\App\Http\Controllers\PerfilController::class, 'ed
 Route::post('/perfil/editar', [\App\Http\Controllers\PerfilController::class, 'update'])
     ->name('perfil.update')
     ->middleware('auth');
+
+//Mercado Pago
+Route::get('/pedidos/{pedido}/pagar', [\App\Http\Controllers\MercadoPagoController::class, 'checkout'])
+    ->whereNumber('pedido')
+    ->name('mp.checkout')
+    ->middleware('auth');    

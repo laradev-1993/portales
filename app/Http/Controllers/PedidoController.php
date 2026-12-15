@@ -40,42 +40,58 @@ class PedidoController extends Controller
                 ->with('feedback.status', 'danger');
         }
 
-        $items = [];
-        $total = 0;
+            $items = [];
+            $total = 0;
+            $hayFaltantes = false;
 
-        foreach ($carrito as $productoId => $cantidad) {
-            $producto = Producto::find($productoId);
+                foreach ($carrito as $productoId => $cantidad) {
+                    $producto = Producto::find($productoId);
 
-            if ($producto != null) {
-                $items[] = ['producto' => $producto, 'cantidad' => $cantidad];
-                $total = $total + ($producto->precio * $cantidad);
-            }
-        }
+                    if ($producto == null) {
+                        // si el producto ya no existe: se saca del carrito
+                        unset($carrito[$productoId]);
+                        $hayFaltantes = true;
+                    } else {
+                        $items[] = ['producto' => $producto, 'cantidad' => $cantidad];
+                        $total = $total + ($producto->precio * $cantidad);
+                    }
+                }
 
-        DB::transaction(function () use ($request, $items, $total) {
-            $pedido = Pedido::create([
-                'user_fk' => $request->user()->id,
-                'fecha_entrega' => $request->input('fecha_entrega'),
-                'estado' => 'pendiente',
-                'total' => $total,
-            ]);
+                if ($hayFaltantes) {
+                    session()->put('carrito', $carrito);
 
-            foreach ($items as $item) {
-                DetallePedido::create([
-                    'pedido_fk' => $pedido->id,
-                    'producto_fk' => $item['producto']->id,
-                    'cantidad' => $item['cantidad'],
-                    'precio_pagado' => $item['producto']->precio,
-                ]);
-            }
-        });
+                    return to_route('carrito.index')
+                        ->with('feedback.message', 'Algunos productos del carrito ya no están disponibles. Revisá tu carrito y confirmá de nuevo.')
+                        ->with('feedback.status', 'danger');
+                }
 
-        session()->put('carrito', []);
+            $pedido = DB::transaction(function () use ($request, $items, $total) {
+                    $pedido = Pedido::create([
+                        'user_fk' => $request->user()->id,
+                        'fecha_entrega' => $request->input('fecha_entrega'),
+                        'estado' => 'pendiente',
+                        'total' => $total,
+                    ]);
 
-        return to_route('pedidos.index')
-            ->with('feedback.message', 'Pedido realizado correctamente.')
-            ->with('feedback.status', 'success');
+                    foreach ($items as $item) {
+                        DetallePedido::create([
+                            'pedido_fk' => $pedido->id,
+                            'producto_fk' => $item['producto']->id,
+                            'cantidad' => $item['cantidad'],
+                            'precio_pagado' => $item['producto']->precio,
+                        ]);
+                    }
+
+                    return $pedido;
+                });
+
+            session()->put('carrito', []);
+
+                return to_route('mp.checkout', ['pedido' => $pedido->id])
+                    ->with('feedback.message', 'Pedido registrado. Completá el pago para confirmarlo.')
+                    ->with('feedback.status', 'success');
     }
+              
 
     /**
      * Mostrar el historial de pedidos del usuario autenticado.
