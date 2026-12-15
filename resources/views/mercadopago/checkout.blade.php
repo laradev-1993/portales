@@ -43,12 +43,21 @@
 
                 </div>
 
-                <a href="{{ $checkout_url }}" class="boton-canela btn btn-primary">Pagar</a>
+                <form action="#" id="mpForm">
+                    <button type="submit" class="boton-canela btn btn-primary">Pagar</button>
+                </form>
+            
             </article>
-
-            <div id="checkout"></div>
-
-
         </div>
     </section>
+
+    <script>
+        const checkOutUrl = '{{ $checkout_url }}';
+        
+        document.getElementById('mpForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            location.href = checkOutUrl;
+        });
+
+    </script>
 </x-layouts.main>

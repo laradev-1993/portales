@@ -152,4 +152,14 @@ Route::post('/perfil/editar', [\App\Http\Controllers\PerfilController::class, 'u
 Route::get('/pedidos/{pedido}/pagar', [\App\Http\Controllers\MercadoPagoController::class, 'checkout'])
     ->whereNumber('pedido')
     ->name('mp.checkout')
-    ->middleware('auth');    
+    ->middleware('auth');   
+
+//Ruta pago exitoso    
+Route::get('/pedidos/{pedido}/pago/exito', [\App\Http\Controllers\MercadoPagoController::class, 'success'])
+    ->whereNumber('pedido')
+    ->name('mp.checkout.success')
+    ->middleware('auth');
+
+//webhook de Mercado Pago
+Route::post('/mercadopago/confirmacion-pago', [\App\Http\Controllers\MercadoPagoController::class, 'paymentConfirmation'])
+    ->name('mp.checkout.paymentConfirmation');

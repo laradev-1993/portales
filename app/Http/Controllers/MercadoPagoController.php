@@ -42,6 +42,13 @@ class MercadoPagoController extends Controller
                     'unit_price' => (string) $detalle->precio_pagado,
                     'quantity' => $detalle->cantidad,
                 ])->all(),
+            //configurar las URLs de retorno. 
+                'config' => [
+                    'online' => [
+                        'success_url' => route('mp.checkout.success', ['pedido' => $pedido->id]),
+                        'auto_return' => 'approved',
+                    ],
+                ],
 
             ];
 
@@ -74,4 +81,17 @@ class MercadoPagoController extends Controller
                 'checkout_url' => $checkout_url
             ]);
         }
+
+
+    public function success(Request $request)
+    {
+
+    }   
+
+
+
+    public function paymentConfirmation(Request $request)
+    {
+
+    }
 }
