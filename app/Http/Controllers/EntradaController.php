@@ -88,15 +88,15 @@ class EntradaController extends Controller
             }
 
         
-        //Version 2: Con el metodo create():
-         $entrada = Entrada::create($data);    
-         $entrada->etiquetas()->attach($request->input('etiqueta_id', [])); 
+            //Version 2: Con el metodo create():
+            $entrada = Entrada::create($data);    
+            $entrada->etiquetas()->attach($request->input('etiqueta_id', [])); 
 
-            return redirect('admin/entradas')
+                return redirect('admin/entradas')
 
-            //metodo with() del redirect
-            ->with('feedback.message', 'La entrada ' . $entrada->titulo . ' se creó con éxito');
-        }
+                //metodo with() del redirect
+                ->with('feedback.message', 'La entrada ' . $entrada->titulo . ' se creó con éxito');
+            }
 
     /**
      * Muestra el formulario de edición de una entrada específica.
@@ -113,6 +113,7 @@ class EntradaController extends Controller
                 'etiquetas' => Etiqueta::orderBy('nombre')->get(),
             ]);
         }
+        
     /**
      * Se solicitan dos datos: el id (que lo manda el parámetro de la ruta) 
      * y el objeto Request (para traer los datos).
@@ -155,7 +156,7 @@ class EntradaController extends Controller
 
             $entrada->update($data);
 
-    //Editar los registros de la tabla pivot de una relación de muchos a muchos.
+        //Editar los registros de la tabla pivot de una relación de muchos a muchos.
             
             $entrada->etiquetas()->sync($request->input('etiqueta_id', []));
 
@@ -173,19 +174,19 @@ class EntradaController extends Controller
 
 
 
-    /**
-     * Muestra la vista de confirmación para eliminar una entrada.
-     *
-     * @param int $id Id único de la entrada a eliminar.
-     * 
-     * @return \Illuminate\View\View Vista con los datos de la entrada encontrada.
-     */
-        public function delete(int $id){
-            return view('entradas.eliminar', [
-               
-                'entrada' => Entrada::findOrFail($id),
-            ]);
-        }
+        /**
+         * Muestra la vista de confirmación para eliminar una entrada.
+         *
+         * @param int $id Id único de la entrada a eliminar.
+         * 
+         * @return \Illuminate\View\View Vista con los datos de la entrada encontrada.
+         */
+            public function delete(int $id){
+                return view('entradas.eliminar', [
+                
+                    'entrada' => Entrada::findOrFail($id),
+                ]);
+            }
 
         /**
          * Elimina una entrada de blog existente.
@@ -200,34 +201,34 @@ class EntradaController extends Controller
          */
         public function destroy(int $id){
 
-                $entrada = Entrada::findOrFail($id);
+            $entrada = Entrada::findOrFail($id);
 
-                //ELiminar registros de las relaciones de muchos-a-muchos.
-                //utilizando el metodo --detach()--. 
-    //Además Implementación de transacciones con el Query Builder
-           
-    try {
-         DB::transaction(function() use ($entrada){
-                 $entrada->etiquetas()->detach();
-                // throw new \Exception('prueba, simulando un error');
-                 $entrada->delete();
-             });
-
-            if($entrada->imagen !== null && Storage::exists($entrada->imagen)){
-                Storage::delete($entrada->imagen);
-            }    
-
-
-            return redirect('admin/entradas')
-            ->with('feedback.message', 'La entrada ' . $entrada->titulo . ' se eliminó con éxito');
-             
-        } catch (\Throwable $th) {
+            //Eliminar registros de las relaciones de muchos-a-muchos.
+            //utilizando el metodo --detach()--. 
+            //Además Implementación de transacciones con el Query Builder
                 
-                return to_route('entradas.index') //una salida asegurada, por si ocurre un error
-                ->with('feedback.message', 'Error. La entrada de blog no se pudo eliminar.')
-                ->with('feedback.status', 'danger');
-         }
-    }
+            try {
+                DB::transaction(function() use ($entrada){
+                        $entrada->etiquetas()->detach();
+                        // throw new \Exception('prueba, simulando un error');
+                        $entrada->delete();
+                    });
+
+                    if($entrada->imagen !== null && Storage::exists($entrada->imagen)){
+                        Storage::delete($entrada->imagen);
+                    }    
+
+
+                    return redirect('admin/entradas')
+                    ->with('feedback.message', 'La entrada ' . $entrada->titulo . ' se eliminó con éxito');
+                    
+                } catch (\Throwable $th) {
+                        
+                        return to_route('entradas.index') //una salida asegurada, por si ocurre un error
+                        ->with('feedback.message', 'Error. La entrada de blog no se pudo eliminar.')
+                        ->with('feedback.status', 'danger');
+                }
+            }
    
           
 

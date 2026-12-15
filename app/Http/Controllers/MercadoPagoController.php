@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\Log;
 class MercadoPagoController extends Controller
 {
     /**
-     * Mostrar la página de pago de un pedido
+     * Muestra la página de pago de un pedido pendiente del usuario autenticado.
+     * Crea la orden en Mercado Pago y envía a la vista la URL de pago.
      */
     public function checkout(Request $request, Pedido $pedido)
         {
@@ -93,7 +94,7 @@ class MercadoPagoController extends Controller
             }
 
     /**
-     * Registra la confirmación de un pago exitoso y vuelca los parámetros de la URL
+     * Muestra la página de pago exitoso y registra en el log los parámetros recibidos
      */
     public function success(Request $request)
     {
