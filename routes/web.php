@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Route;
 
 
@@ -162,4 +163,5 @@ Route::get('/pedidos/{pedido}/pago/exito', [\App\Http\Controllers\MercadoPagoCon
 
 //webhook de Mercado Pago
 Route::post('/mercadopago/confirmacion-pago', [\App\Http\Controllers\MercadoPagoController::class, 'paymentConfirmation'])
+    ->withoutMiddleware(PreventRequestForgery::class)
     ->name('mp.checkout.paymentConfirmation');
