@@ -18,7 +18,12 @@
                     <dd class="col-sm-8">{{ $usuario->created_at->format('d/m/Y') }}</dd>
                 </dl>
                 
-                <a href="{{ route('perfil.edit') }}" class="boton-canela btn btn-primary mt-4">Editar perfil</a>
+               <div class="d-flex flex-wrap align-items-center justify-content-between mt-4">
+                    <a href="{{ route('pedidos.index') }}" class="boton-canela btn btn-primary">
+                        <i class="bi bi-bag" aria-hidden="true"></i> Ver mis pedidos
+                    </a>
+                    <a href="{{ route('perfil.edit') }}" class="link-secondary text-decoration-underline">Editar perfil</a>
+                </div>
             </article>
 
         </div>

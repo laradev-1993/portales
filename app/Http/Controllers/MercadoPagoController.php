@@ -75,14 +75,22 @@ class MercadoPagoController extends Controller
             //Ejecutar la petición de curl usando la función curl_excec($ch) {con el handler}
             $response = curl_exec($ch); 
             $response = json_decode($response, true);
+            if (!isset($response['checkout_url'])) {
+            Log::error('Mercado Pago no devolvió checkout_url: ' . json_encode($response));
+
+                return to_route('pedidos.index')
+                    ->with('feedback.message', 'No pudimos iniciar el pago. Intentá de nuevo más tarde.')
+                    ->with('feedback.status', 'danger');
+            }
+
             $checkout_url = $response['checkout_url'];
 
-         
-            return view('mercadopago.checkout', [
-                'pedido' => $pedido,
-                'checkout_url' => $checkout_url
-            ]);
-        }
+            
+                return view('mercadopago.checkout', [
+                    'pedido' => $pedido,
+                    'checkout_url' => $checkout_url
+                ]);
+            }
 
     /**
      * Registra la confirmación de un pago exitoso y vuelca los parámetros de la URL
@@ -148,6 +156,8 @@ class MercadoPagoController extends Controller
             Log::info('👎 La notificación no se validó');
             abort(401);
         }
+
+        
 
         
     }

@@ -32,6 +32,42 @@ class PedidoSeeder extends Seeder
                 'created_at' => '2026-12-05 16:00:00',
                 'updated_at' => '2026-12-05 16:00:00',
             ],
+            [
+                'id' => 3,
+                'user_fk' => 2,
+                'fecha_entrega' => '2026-09-15',
+                'estado' => 'entregado',
+                'total' => 52000,
+                'created_at' => '2026-09-12 11:00:00',
+                'updated_at' => '2026-09-12 11:00:00',
+            ],
+            [
+                'id' => 4,
+                'user_fk' => 2,
+                'fecha_entrega' => '2026-10-12',
+                'estado' => 'entregado',
+                'total' => 55000,
+                'created_at' => '2026-10-08 09:45:00',
+                'updated_at' => '2026-10-08 09:45:00',
+            ],
+            [
+                'id' => 5,
+                'user_fk' => 2,
+                'fecha_entrega' => '2026-11-25',
+                'estado' => 'entregado',
+                'total' => 59000,
+                'created_at' => '2026-11-20 18:20:00',
+                'updated_at' => '2026-11-20 18:20:00',
+            ],
+            [
+                'id' => 6,
+                'user_fk' => 2,
+                'fecha_entrega' => '2026-12-07',
+                'estado' => 'pagado',
+                'total' => 52000,
+                'created_at' => '2026-12-01 15:10:00',
+                'updated_at' => '2026-12-01 15:10:00',
+            ],
         ]);
     }
 }
